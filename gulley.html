@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Priti 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* 🌸 Background */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9bb3, #ff4d88, #ff85a2);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.2), transparent);
+}
+
+/* Screens */
+.screen { display: none; height:100vh; justify-content:center; align-items:center; flex-direction:column;}
+.active{display:flex;}
+
+/* 🌸 Floating Petals */
+.petal{
+  position:absolute;
+  font-size:20px;
+  color:#ff2e63;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(110vh);}
+}
+
+/* 🎀 Start Screen Decoration */
+.title{ font-size:32px; text-shadow:0 0 15px white; animation:fadeIn 2s ease-in-out;}
+.subtitle{font-size:18px; opacity:0.9; margin-bottom:20px;}
+.decor{ font-size:30px; margin-bottom:20px; animation:floatDecor 2s infinite ease-in-out;}
+@keyframes floatDecor{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.openBtn{
+  padding:14px 26px; font-size:18px;
+  background: linear-gradient(45deg, #ff4d88, #ff9bb3);
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(255,255,255,0.6);
+  animation: pulseBtn 1.5s infinite;
+}
+@keyframes pulseBtn{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+@keyframes fadeIn{from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);}}
+
+/* ✨ Animated Name */
+.name{
+  font-size:38px;
+  font-weight:bold;
+  animation: floatName 3s ease-in-out infinite, glowName 2s ease-in-out infinite alternate;
+}
+@keyframes floatName{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes glowName{from{text-shadow:0 0 10px #ff85a2,0 0 20px #ff4d88;} to{text-shadow:0 0 20px #fff,0 0 30px #ff2e63;}}
+
+/* 🎂 Cake */
+.cake{font-size:90px; cursor:pointer; text-shadow:0 0 20px white;}
+.flame{font-size:30px; animation:flicker 0.2s infinite; color:orange; text-shadow:0 0 10px yellow;}
+@keyframes flicker{0%{opacity:1;}50%{opacity:0.4;}100%{opacity:1;}}
+
+/* 💖 Buttons */
+button{
+  padding:12px 20px; margin:5px;
+  background: linear-gradient(45deg,#ff4d88,#ff85a2);
+  border:none; border-radius:12px; color:white; font-size:16px;
+  box-shadow:0 0 15px rgba(255,105,180,0.7);
+}
+button:hover{transform:scale(1.05);}
+
+/* 🖼️ Gallery */
+img{width:120px; margin:5px; border-radius:10px;}
+
+/* 🧩 Game */
+.grid{display:grid; grid-template-columns:repeat(4,70px); gap:10px;}
+.card{width:70px; height:70px; background:#ff4d88; display:flex; justify-content:center; align-items:center; font-size:30px; border-radius:10px; cursor:pointer;}
+
+/* 🤗 Hug */
+.hug{font-size:70px; animation:hug 1.5s infinite;}
+@keyframes hug{0%{transform:scale(1);}50%{transform:scale(1.2);}100%{transform:scale(1);}}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 Start Screen -->
+<div id="start" class="screen active">
+  <div class="decor">✨ 🌸 ✨</div>
+  <h1 class="title">A Special Surprise 💖</h1>
+  <p class="subtitle">Tap below to begin</p>
+  <button class="openBtn" onclick="go('cake')">Open 🎁</button>
+  <br><br>
+  <h3>Quick Access:</h3>
+  <button onclick="go('cake')">🎂 Cake</button>
+  <button onclick="go('music')">🎵 Music</button>
+  <button onclick="go('gallery')">🖼️ Gallery</button>
+  <button onclick="go('game')">🧩 Game</button>
+  <button onclick="go('question')">❓ Question</button>
+  <button onclick="go('end')">🤗 End</button>
+</div>
+
+<!-- 🎂 Cake Screen -->
+<div id="cake" class="screen">
+  <div class="cake" onclick="blow()">🎂</div>
+  <div id="flame" class="flame">🔥</div>
+  <h2 class="name">Priti Rai</h2>
+  <h3>19 Years 🎉</h3>
+  <p>Tap cake to blow candle</p>
+</div>
+
+<!-- 🎵 Music Screen -->
+<div id="music" class="screen">
+  <h2>Choose your song 💖</h2>
+  <button onclick="play()">Sweater Weather 🎵</button>
+  <audio id="audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+  <br>
+  <button onclick="go('gallery')">Next</button>
+</div>
+
+<!-- 🖼️ Gallery Screen -->
+<div id="gallery" class="screen">
+  <h2>Memories 💕</h2>
+  <img src="https://via.placeholder.com/150">
+  <img src="https://via.placeholder.com/150">
+  <img src="https://via.placeholder.com/150">
+  <br>
+  <button onclick="go('game')">Next</button>
+</div>
+
+<!-- 🧩 Game Screen -->
+<div id="game" class="screen">
+  <h2>Match Game 🧩</h2>
+  <div id="grid" class="grid"></div>
+  <button onclick="resetGame()">Restart Game 🔄</button>
+  <br>
+  <button onclick="go('question')">Skip Game ➡️</button>
+</div>
+
+<!-- ❓ Question Screen -->
+<div id="question" class="screen">
+  <h2>Did you feel happy? 😊</h2>
+  <button onclick="go('end')">Yes 💖</button>
+  <button onclick="nope()">No 😏</button>
+</div>
+
+<!-- 🤗 End Screen -->
+<div id="end" class="screen">
+  <div class="hug">🤗🤗</div>
+  <h2>Happy Birthday Priti 💕</h2>
+</div>
+
+<script>
+// Navigation
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  // Reset flame if going to cake
+  if(id === 'cake') document.getElementById("flame").style.display = "block";
+}
+
+// 🌸 Petals
+setInterval(()=>{
+  let p=document.createElement("div");
+  p.className="petal";
+  p.innerHTML="🌸";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),8000);
+},300);
+
+// 🎂 Blow Candle
+function blow(){
+  document.getElementById("flame").style.display="none";
+  setTimeout(()=>go('music'),1000);
+}
+
+// 🎵 Music
+function play(){
+  document.getElementById("audio").play();
+}
+
+// 🧩 Game
+let emojis=['💖','💖','🌸','🌸','🎂','🎂','🎉','🎉'];
+let first=null,match=0;
+const grid=document.getElementById("grid");
+
+function initGame(){
+  grid.innerHTML = "";
+  match = 0;
+  first = null;
+  let shuffled = [...emojis].sort(()=>0.5-Math.random());
+  shuffled.forEach(e=>{
+    let c=document.createElement("div");
+    c.className="card";
+    c.innerHTML="?";
+    c.dataset.val=e;
+    c.onclick=()=>{
+      if(c.innerHTML!=="?") return;
+      c.innerHTML=e;
+      if(!first){ first=c; }
+      else{
+        if(first.dataset.val===c.dataset.val){
+          match++;
+          if(match===4){ setTimeout(()=>go('question'),1000); }
+        } else {
+          setTimeout(()=>{first.innerHTML="?"; c.innerHTML="?";},600);
+        }
+        first=null;
+      }
+    }
+    grid.appendChild(c);
+  });
+}
+initGame();
+
+// Reset Game Button
+function resetGame(){
+  initGame();
+  go('game');
+}
+
+// ❓ Force YES
+function nope(){ alert("No not allowed 😜 Click Yes!"); }
+
+</script>
+
+</body>
+</html>
